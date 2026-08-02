@@ -19,7 +19,8 @@ wire overall_xor=^d_in;
 
     always@* begin
         //find the location of error bit in codeword(grid)
-        syndrome[1]=parity[1]^d[1]^d[2]^d[4]^d[5]^d[7]^d[9]^d[11]^d[12]^d[14]^d[16]^d[18]^d[20]^d[22]^d[24]^d[26]^d[27]^d[29]^d[31];
+        //since we are having 32bits data+ 7 parity bits, therefore to represent any bit location we need 6 bits. And the syndrome bit is just like binary searching each bit out of 6bits
+        syndrome[1]=parity[1]^d[1]^d[2]^d[4]^d[5]^d[7]^d[9]^d[11]^d[12]^d[14]^d[16]^d[18]^d[20]^d[22]^d[24]^d[26]^d[27]^d[29]^d[31]; //xoring all the data+parity_bits which have value '1'  at first bit in their binary location value
         syndrome[2]=parity[2]^d[1]^d[3]^d[4]^d[6]^d[7]^d[10]^d[11]^d[13]^d[14]^d[17]^d[18]^d[21]^d[22]^d[25]^d[26]^d[28]^d[29]^d[32];
         syndrome[3]=parity[3]^d[2]^d[3]^d[4]^d[8]^d[9]^d[10]^d[11]^d[15]^d[16]^d[17]^d[18]^d[23]^d[24]^d[25]^d[26]^d[30]^d[31]^d[32];
         syndrome[4]=parity[4]^d[5]^d[6]^d[7]^d[8]^d[9]^d[10]^d[11]^d[19]^d[20]^d[21]^d[22]^d[23]^d[24]^d[25]^d[26];
